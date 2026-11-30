@@ -16,3 +16,15 @@
 .edit .b { background-position:-49px 0; top:57px; right:3px; }
 .edit .x { background-position:-98px 0; top:57px; left:4px; }
 .edit .y { background-position:48px 0; left:55px; top:5px; }
+
+/* Analog LT/RT use data-value instead of the .pressed class. */
+.edit .triggers .trigger[data-value]:not([data-value="0"]),
+.edit .trigger[data-value]:not([data-value="0"]),
+.edit .triggers .trigger[data-value]:not([data-value="0.0"]),
+.edit .triggers .trigger[data-value]:not([data-value="0.00"]) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-color: transparent !important;
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
+}
