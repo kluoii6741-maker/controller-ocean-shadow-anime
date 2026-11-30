@@ -1,9 +1,5 @@
-/* Use the supplied character image as the Xbox controller base while retaining the silhouette from the repository's existing assets/base.svg. */
-.controller.edit {
-  position: relative;
-  isolation: isolate;
-  background: transparent !important;
-}
+/* Use the supplied character image as the Xbox controller base. */
+.controller.edit { isolation: isolate; background: transparent !important; }
 .edit.disconnected { background: transparent !important; }
 .controller.edit::before {
   content: "";
@@ -18,11 +14,12 @@
   pointer-events: none;
   z-index: 0;
 }
-.controller.edit .button { z-index: 1; }
 .edit .quadrant, .edit .p0, .edit .p1, .edit .p2, .edit .p3 { display: none; }
 
-/* Leave menu buttons visible at rest. */
+/* Keep the menu buttons visible at rest. */
 .edit .back, .edit .start {
+  position: relative;
+  z-index: 3;
   background: url("assets/start-select.svg");
   width: 33px;
   height: 33px;
@@ -32,15 +29,14 @@
 .edit .back { float: left; }
 .edit .start { background-position: 33px 0; float: right; }
 
-/* Keep the controller's buttons, bumpers, triggers and sticks visible. */
+/* Keep all interactive controls above the artwork. */
 .edit .button, .edit .bumper, .edit .trigger, .edit .stick, .edit .dpad {
+  position: relative;
+  z-index: 3 !important;
   visibility: visible !important;
   opacity: 1 !important;
 }
-.edit .button {
-  position: absolute;
-  background: url("assets/abxy.svg");
-}
+.edit .button { position: absolute; background: url("assets/abxy.svg"); }
 .edit .button.pressed { background-position-y: -48px; margin-top: 5px; }
 
 /* Pressed controls pick up the muted purple from the supplied swatch. */
