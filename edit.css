@@ -1,7 +1,5 @@
-/* Use the supplied character image as the Xbox controller base while retaining
-   the silhouette from the repository's existing assets/base.svg. */
+/* Use the supplied character image as the Xbox controller base while retaining the silhouette from the repository's existing assets/base.svg. */
 .controller.edit {
-  position: relative;
   isolation: isolate;
   background: transparent !important;
 }
@@ -54,7 +52,7 @@
 }
 
 .edit .start {
-  background-position: 33px 0;
+  background-position: 33px 0px;
   float: right;
 }
 
@@ -92,4 +90,3 @@
   left: 55px;
   top: 5px;
 }
-
