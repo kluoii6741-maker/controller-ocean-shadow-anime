@@ -57,3 +57,18 @@
 .controller.edit .trigger-button.right:not(.pressed) {
   filter: none !important;
 }
+
+
+/* Last rule: active triggers always win over the white idle state. */
+.controller.edit .trigger.left.pressed,
+.controller.edit .trigger.right.pressed,
+.controller.edit .trigger-button.left.pressed,
+.controller.edit .trigger-button.right.pressed,
+.controller.edit .trigger.left[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger.right[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger-button.left[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger-button.right[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
+}
