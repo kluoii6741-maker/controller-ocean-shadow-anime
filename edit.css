@@ -28,3 +28,18 @@
   border-color: transparent !important;
   filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
 }
+
+/* GPV stores analog pressure on a wrapper in some Xbox layouts; cover any active data-value inside the controller. */
+.controller.edit .triggers .trigger.left,
+.controller.edit .triggers .trigger.right,
+.controller.edit .trigger.left,
+.controller.edit .trigger.right {
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.62) !important;
+}
+.controller.edit [data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-color: transparent !important;
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.9) !important;
+}
