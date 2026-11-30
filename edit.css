@@ -10,11 +10,11 @@
   pointer-events: none; z-index: -1;
 }
 .edit .quadrant, .edit .p0, .edit .p1, .edit .p2, .edit .p3 { display: none; }
-.edit .back, .edit .start { position: relative; z-index: 3; background: url("assets/start-select.svg"); width: 33px; height: 33px; opacity: 1 !important; visibility: visible !important; }
+.edit .back, .edit .start { position: relative; z-index: 3; display: block !important; background: url("assets/start-select.svg"); width: 33px; height: 33px; opacity: 1 !important; visibility: visible !important; }
 .edit .back { float: left; }
 .edit .start { background-position: 33px 0; float: right; }
-.edit .button, .edit .bumper, .edit .trigger, .edit .stick, .edit .dpad { visibility: visible !important; opacity: 1 !important; z-index: 3 !important; }
-.edit .button { position: absolute; background: url("assets/abxy.svg"); }
+.edit .button, .edit .bumper, .edit .trigger, .edit .stick, .edit .dpad { display: block !important; visibility: visible !important; opacity: 1 !important; z-index: 3 !important; }
+.edit .button { position: absolute; display: block !important; width: 48px; height: 48px; background: url("assets/abxy.svg"); }
 .edit .button.pressed { background-position-y: -48px; margin-top: 5px; }
 .edit .pressed { background-color: #302e4b !important; border-color: #302e4b !important; box-shadow: inset 0 0 0 2px #302e4b, 0 0 8px rgba(48, 46, 75, 0.7) !important; filter: grayscale(1) sepia(0.4) saturate(1.35) hue-rotate(202deg) brightness(0.88); }
 .edit .a { background-position: 0 0; top: 108px; left: 55px; }
