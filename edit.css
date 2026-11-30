@@ -1,5 +1,5 @@
 /* Use the supplied character image as the Xbox controller base. */
-.controller.edit { isolation: isolate; background: transparent !important; }
+.controller.edit { position: relative; isolation: isolate; background: transparent !important; }
 .edit.disconnected { background: transparent !important; }
 .controller.edit::before {
   content: "";
@@ -15,31 +15,19 @@
   z-index: 0;
 }
 .edit .quadrant, .edit .p0, .edit .p1, .edit .p2, .edit .p3 { display: none; }
-
-/* Keep the menu buttons visible at rest. */
 .edit .back, .edit .start {
-  position: relative;
-  z-index: 3;
+  position: relative; z-index: 3;
   background: url("assets/start-select.svg");
-  width: 33px;
-  height: 33px;
-  opacity: 1 !important;
-  visibility: visible !important;
+  width: 33px; height: 33px;
+  opacity: 1 !important; visibility: visible !important;
 }
 .edit .back { float: left; }
 .edit .start { background-position: 33px 0; float: right; }
-
-/* Keep all interactive controls above the artwork. */
 .edit .button, .edit .bumper, .edit .trigger, .edit .stick, .edit .dpad {
-  position: relative;
-  z-index: 3 !important;
-  visibility: visible !important;
-  opacity: 1 !important;
+  visibility: visible !important; opacity: 1 !important; z-index: 3 !important;
 }
 .edit .button { position: absolute; background: url("assets/abxy.svg"); }
 .edit .button.pressed { background-position-y: -48px; margin-top: 5px; }
-
-/* Pressed controls pick up the muted purple from the supplied swatch. */
 .edit .pressed {
   background-color: #302e4b !important;
   border-color: #302e4b !important;
