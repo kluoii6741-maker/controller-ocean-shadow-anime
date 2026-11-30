@@ -99,3 +99,24 @@
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+
+/* Mouse-down and digital-trigger fallback: tint the visible artwork for all four shoulders. */
+.controller.edit .triggers .trigger.left:active,
+.controller.edit .triggers .trigger.right:active,
+.controller.edit .bumpers .bumper.left:active,
+.controller.edit .bumpers .bumper.right:active,
+.controller.edit .triggers:has(.trigger-button.left.pressed) .trigger.left,
+.controller.edit .triggers:has(.trigger-button.right.pressed) .trigger.right,
+.controller.edit .triggers:has(.trigger-button.left[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"])) .trigger.left,
+.controller.edit .triggers:has(.trigger-button.right[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"])) .trigger.right,
+.controller.edit .bumpers .bumper.left.pressed,
+.controller.edit .bumpers .bumper.right.pressed {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-color: transparent !important;
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
