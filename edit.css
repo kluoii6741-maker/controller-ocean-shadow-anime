@@ -1,23 +1,16 @@
-/* Use the supplied character image as the Xbox controller base. */
-.controller.edit { position: relative; isolation: isolate; background: transparent !important; }
+/* Keep the supplied image on the controller silhouette. */
+.controller.edit { isolation: isolate; background: transparent !important; }
 .edit.disconnected { background: transparent !important; }
-.controller.edit::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: url("assets/character-base.jpg"); background-size: cover;
-  background-position: center 48%; background-repeat: no-repeat;
-  -webkit-mask: url("assets/base.svg") center / 100% 100% no-repeat;
-  mask: url("assets/base.svg") center / 100% 100% no-repeat;
-  pointer-events: none; z-index: -1;
-}
-.edit .quadrant, .edit .p0, .edit .p1, .edit .p2, .edit .p3 { display: none; }
-.edit .back, .edit .start { position: relative; z-index: 3; display: block !important; background: url("assets/start-select.svg"); width: 33px; height: 33px; opacity: 1 !important; visibility: visible !important; }
-.edit .back { float: left; }
-.edit .start { background-position: 33px 0; float: right; }
-.edit .button, .edit .bumper, .edit .trigger, .edit .stick, .edit .dpad { display: block !important; visibility: visible !important; opacity: 1 !important; z-index: 3 !important; }
-.edit .button { position: absolute; display: block !important; width: 48px; height: 48px; background: url("assets/abxy.svg"); }
-.edit .button.pressed { background-position-y: -48px; margin-top: 5px; }
-.edit .pressed { background-color: #302e4b !important; border-color: #302e4b !important; box-shadow: inset 0 0 0 2px #302e4b, 0 0 8px rgba(48, 46, 75, 0.7) !important; filter: grayscale(1) sepia(0.4) saturate(1.35) hue-rotate(202deg) brightness(0.88); }
-.edit .a { background-position: 0 0; top: 108px; left: 55px; }
-.edit .b { background-position: -49px 0; top: 57px; right: 3px; }
-.edit .x { background-position: -98px 0; top: 57px; left: 4px; }
-.edit .y { background-position: 48px 0; left: 55px; top: 5px; }
+.controller.edit::before { content:""; position:absolute; inset:0; background-image:url("assets/character-base.jpg"); background-size:cover; background-position:center 48%; background-repeat:no-repeat; -webkit-mask:url("assets/base.svg") center/100% 100% no-repeat; mask:url("assets/base.svg") center/100% 100% no-repeat; pointer-events:none; z-index:0; }
+.edit .quadrant, .edit .p0, .edit .p1, .edit .p2, .edit .p3 { display:none; }
+.edit .back, .edit .start { background:url("assets/start-select.svg"); width:33px; height:33px; opacity:1 !important; visibility:visible !important; z-index:2; }
+.edit .start { background-position:33px 0; }
+.edit .button { position:absolute; display:block !important; visibility:visible !important; opacity:1 !important; z-index:2; width:48px; height:48px; background:url("assets/abxy.svg"); }
+.edit .bumper, .edit .trigger, .edit .stick, .edit .dpad { visibility:visible !important; opacity:1 !important; z-index:2; }
+/* Filter the pressed artwork itself so the purple follows each control's shape. */
+.edit .pressed { box-shadow:none !important; outline:none !important; border-color:transparent !important; filter:grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8); }
+.edit .button.pressed { background-position-y:-48px; margin-top:5px; }
+.edit .a { background-position:0 0; top:108px; left:55px; }
+.edit .b { background-position:-49px 0; top:57px; right:3px; }
+.edit .x { background-position:-98px 0; top:57px; left:4px; }
+.edit .y { background-position:48px 0; left:55px; top:5px; }
