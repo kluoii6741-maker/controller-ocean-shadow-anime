@@ -17,11 +17,10 @@
 .edit .x { background-position:-98px 0; top:57px; left:4px; }
 .edit .y { background-position:48px 0; left:55px; top:5px; }
 
-/* Analog LT/RT use data-value instead of the .pressed class. */
-.edit .triggers .trigger[data-value]:not([data-value="0"]),
-.edit .trigger[data-value]:not([data-value="0"]),
-.edit .triggers .trigger[data-value]:not([data-value="0.0"]),
-.edit .triggers .trigger[data-value]:not([data-value="0.00"]) {
+
+/* Analog LT/RT may report pressure through data-value. */
+.edit .triggers .trigger[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.edit .trigger[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]) {
   background-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;
@@ -29,29 +28,32 @@
   filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
 }
 
-/* GPV stores analog pressure on a wrapper in some Xbox layouts; cover any active data-value inside the controller. */
-.controller.edit .triggers .trigger.left,
-.controller.edit .triggers .trigger.right,
-.controller.edit .trigger.left,
-.controller.edit .trigger.right {
-  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.62) !important;
-}
-.controller.edit [data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]) {
+/* L2/R2 match the face-button purple only while pressed or carrying pressure. */
+.controller.edit .trigger.left.pressed,
+.controller.edit .trigger.right.pressed,
+.controller.edit .trigger-button.left.pressed,
+.controller.edit .trigger-button.right.pressed,
+.controller.edit .trigger.left[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger.right[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger-button.left[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger-button.right[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]) {
   background-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;
   border-color: transparent !important;
-  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.9) !important;
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
 }
 
-/* Idle triggers stay white; only non-zero trigger pressure gets the purple tint above. */
-.controller.edit .trigger.left:not([data-value]),
-.controller.edit .trigger.right:not([data-value]),
+/* Keep both triggers white at rest; a pressed class must bypass this rule. */
+.controller.edit .trigger.left:not(.pressed):not([data-value]),
+.controller.edit .trigger.right:not(.pressed):not([data-value]),
 .controller.edit .trigger.left[data-value="0"],
 .controller.edit .trigger.right[data-value="0"],
 .controller.edit .trigger.left[data-value="0.0"],
 .controller.edit .trigger.right[data-value="0.0"],
 .controller.edit .trigger.left[data-value="0.00"],
-.controller.edit .trigger.right[data-value="0.00"] {
+.controller.edit .trigger.right[data-value="0.00"],
+.controller.edit .trigger-button.left:not(.pressed),
+.controller.edit .trigger-button.right:not(.pressed) {
   filter: none !important;
 }
