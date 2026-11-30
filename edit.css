@@ -14,3 +14,7 @@
 .edit .b { background-position:-49px 0; top:57px; right:3px; }
 .edit .x { background-position:-98px 0; top:57px; left:4px; }
 .edit .y { background-position:48px 0; left:55px; top:5px; }
+
+/* Show and tint the D-pad without changing its native directional shape. */
+.edit .dpad, .edit .dpad * { display:block !important; visibility:visible !important; opacity:1 !important; }
+.edit .pressed, .edit .trigger.pressed, .edit .bumper.pressed { filter:grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important; background-color:#302e4b !important; box-shadow:none !important; outline:none !important; border-color:transparent !important; }
