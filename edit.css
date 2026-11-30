@@ -43,3 +43,15 @@
   border-color: transparent !important;
   filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.9) !important;
 }
+
+/* Idle triggers stay white; only non-zero trigger pressure gets the purple tint above. */
+.controller.edit .trigger.left:not([data-value]),
+.controller.edit .trigger.right:not([data-value]),
+.controller.edit .trigger.left[data-value="0"],
+.controller.edit .trigger.right[data-value="0"],
+.controller.edit .trigger.left[data-value="0.0"],
+.controller.edit .trigger.right[data-value="0.0"],
+.controller.edit .trigger.left[data-value="0.00"],
+.controller.edit .trigger.right[data-value="0.00"] {
+  filter: none !important;
+}
