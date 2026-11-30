@@ -1,82 +1,95 @@
+/* Use the supplied character image as the Xbox controller base while retaining
+   the silhouette from the repository's existing assets/base.svg. */
 .controller.edit {
-  background: url(assets/base.svg);
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
 }
 
 .edit.disconnected {
-  background: url(assets/disconnected.svg);
+  background: transparent !important;
 }
 
-.edit .quadrant {
+.controller.edit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/character-base.jpg");
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+  -webkit-mask: url("assets/base.svg") center / 100% 100% no-repeat;
+  mask: url("assets/base.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.controller.edit .button {
+  z-index: 1;
+}
+
+.edit .quadrant,
+.edit .p0,
+.edit .p1,
+.edit .p2,
+.edit .p3 {
   display: none;
 }
 
-.edit .p0 {
-    display: none;
+.edit .back,
+.edit .start {
+  background: url("assets/start-select.svg");
+  width: 33px;
+  height: 33px;
+  opacity: 0;
 }
 
-.edit .p1 {
-    display: none;
-}
-
-.edit .p2 {
-    display: none;
-}
-
-.edit .p3 {
-    display: none;
-}
-
-.edit .back, .edit .start {
-    background: url(assets/start-select.svg);
-    width: 33px;
-    height: 33px;
-    opacity: 0;
-}
-
-.edit .back.pressed, .edit .start.pressed {
-    opacity: 1;
+.edit .back.pressed,
+.edit .start.pressed {
+  opacity: 1;
 }
 
 .edit .back {
-    float: left;
+  float: left;
 }
 
 .edit .start {
-    background-position: 33px 0px;
-    float: right;
+  background-position: 33px 0;
+  float: right;
 }
 
 .edit .button {
   position: absolute;
-  background: url(assets/abxy.svg);
+  background: url("assets/abxy.svg");
 }
 
 .edit .button.pressed {
-    background-position-y: -48px;
-    margin-top: 5px;
-    opacity: 1;
+  background-position-y: -48px;
+  margin-top: 5px;
+  opacity: 1;
 }
 
 .edit .a {
-    background-position: 0 0;
-    top: 108px;
-    left: 55px;
+  background-position: 0 0;
+  top: 108px;
+  left: 55px;
 }
 
 .edit .b {
-    background-position: -49px 0;
-    top: 57px;
-    right: 3px;
+  background-position: -49px 0;
+  top: 57px;
+  right: 3px;
 }
 
 .edit .x {
-    background-position: -98px 0;
-    top: 57px;
-    left: 4px;
+  background-position: -98px 0;
+  top: 57px;
+  left: 4px;
 }
 
 .edit .y {
-    background-position: 48px 0;
-    left: 55px;
-    top: 5px;
+  background-position: 48px 0;
+  left: 55px;
+  top: 5px;
 }
+
