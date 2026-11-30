@@ -72,3 +72,30 @@
   visibility: visible !important;
   filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
 }
+
+
+/* GamePad Viewer hides these parent layers in half/edit mode. Restore the full controls. */
+.controller.edit .triggers,
+.controller.edit .abxy,
+.controller.edit .arrows {
+  display: block !important;
+}
+
+/* Show the analog trigger artwork when idle; tint the same artwork on press. */
+.controller.edit .triggers .trigger {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.controller.edit .trigger.left:not(.pressed),
+.controller.edit .trigger.right:not(.pressed) {
+  filter: none !important;
+}
+.controller.edit .trigger.left.pressed,
+.controller.edit .trigger.right.pressed,
+.controller.edit .trigger.left[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]),
+.controller.edit .trigger.right[data-value]:not([data-value="0"]):not([data-value="0.0"]):not([data-value="0.00"]) {
+  filter: grayscale(1) sepia(.45) saturate(1.4) hue-rotate(205deg) brightness(.8) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
